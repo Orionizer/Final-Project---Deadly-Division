@@ -9,6 +9,7 @@ TagManager:
   - Wall R
   - Wall L
   - Wall
+  - Hitbox
   layers:
   - Default
   - TransparentFX
@@ -18,7 +19,7 @@ TagManager:
   - UI
   - Player
   - Ball
-  - 
+  - Hitbox
   - 
   - 
   - 

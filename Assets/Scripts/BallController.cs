@@ -11,6 +11,7 @@ public class BallController : MonoBehaviour
     float ballAngleY = 0f; //Yspeed of the ball
     Rigidbody2D Rb; //calls rb for ball
     Vector2 moveVector; //calls to move vecotr
+    Hitbox collisionStats;
     void Start()
     {
         Rb = GetComponent<Rigidbody2D>(); //grabs rb
@@ -45,10 +46,6 @@ public class BallController : MonoBehaviour
         {
             ballAngleY *= -1;
         }
-        if(collision.gameObject.tag == "Attack")
-        {
-            ballAngleX += -1;
-        }
         if (collision.gameObject.tag == "Player")
         {
             print("ouch");
@@ -57,9 +54,13 @@ public class BallController : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.tag == "Player")
+        print("Hit");
+        if (collision.gameObject.tag == "Hitbox")
         {
-            print("ouch");
+            print("Hit");
+            collisionStats = collision.GetComponent<Hitbox>();
+            ballSpeed = collisionStats.hitSpeed;
+            angle = collisionStats.hitAngle;
             ChangeAngle(angle);
         }
     }

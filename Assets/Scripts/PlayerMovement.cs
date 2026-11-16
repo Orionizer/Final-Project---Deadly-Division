@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     Animator playerAnimator;
     float gravityScaleAtStart;
     CapsuleCollider2D playerCapsuleCollider;
+
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float jumpSpeed = 5f;
     [SerializeField] int maxJumps = 2; //count for how many jumps one can do before needing to refresh
@@ -19,7 +20,7 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         playerRigidbody = GetComponent<Rigidbody2D>();
-        playerAnimator = GetComponent<Animator>();
+        //playerAnimator = GetComponent<Animator>();
         playerCapsuleCollider = GetComponent<CapsuleCollider2D>();
         gravityScaleAtStart = playerRigidbody.gravityScale;
         jumps = maxJumps;
@@ -32,7 +33,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
         Run();
-        FlipSprite();
+        //FlipSprite();
         Death();
     }
 
@@ -62,10 +63,7 @@ public class PlayerMovement : MonoBehaviour
         playerRigidbody.linearVelocity = playerVelocity;
     }
 
-    void OnAttack(InputValue value)
-    {
-        //Instantiate();
-    }
+    
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
