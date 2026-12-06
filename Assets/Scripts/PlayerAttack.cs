@@ -9,10 +9,35 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] public Vector2 HitboxOffset;
     [SerializeField] public int HitSpeed;
     [SerializeField] public float HitAngle;
+    Vector2 moveInput;
+    TestCharacter character;
+
+    void start()
+    {
+        character = GetComponent<TestCharacter>();
+    }
+
+    void SetAttack(float Life, Vector2 Scale, Vector2 Offset, float Angle)
+    {
+        HitboxLifetime = Life;
+        HitboxScale = Scale;
+        HitboxOffset = Offset;
+        HitAngle = Angle;
+    }
+
+    void OnMove(InputValue value)
+    {
+        moveInput = value.Get<Vector2>();
+    }
     void OnAttack(InputValue value)
     {
         if (value.isPressed == true)
         {
+            if(moveInput.x == 1)
+            {
+                //SetAttack(character.basicAttack[1]);
+                Instantiate(hitboxPrefab, transform);
+            }
             Instantiate(hitboxPrefab, transform);
         }
     }

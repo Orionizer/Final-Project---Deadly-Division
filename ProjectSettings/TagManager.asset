@@ -10,6 +10,7 @@ TagManager:
   - Wall L
   - Wall
   - Hitbox
+  - Ball
   layers:
   - Default
   - TransparentFX

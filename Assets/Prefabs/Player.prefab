@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 1979623634544781839}
   - component: {fileID: -6538969046787235728}
   - component: {fileID: -8673010743679671669}
+  - component: {fileID: 4005947338995781748}
   - component: {fileID: 4895255769563710350}
   m_Layer: 6
   m_Name: Player
@@ -207,7 +208,7 @@ MonoBehaviour:
   moveSpeed: 8
   jumpSpeed: 8
   maxJumps: 2
-  HitSpeed: {x: 10, y: 20}
+  isStunned: 0
 --- !u!114 &-8673010743679671669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,6 +226,21 @@ MonoBehaviour:
   HitboxScale: {x: 1, y: 1}
   HitboxOffset: {x: 0, y: 0}
   HitSpeed: 1
+  HitAngle: 0
+--- !u!114 &4005947338995781748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3889562988265869004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40c2ec4ffe0339c40a7ef43b302486b3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthController
+  health: 100
+  HitSpeed: {x: 10, y: 20}
 --- !u!95 &4895255769563710350
 Animator:
   serializedVersion: 7

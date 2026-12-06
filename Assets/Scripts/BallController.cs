@@ -7,6 +7,7 @@ public class BallController : MonoBehaviour
 {
     [SerializeField] float angle = 0f; //angle at which the ball goes
     [SerializeField] float ballSpeed = 0f; // total speed of the ball
+    [SerializeField] public int hasBall;
     float ballAngleX = 0f; //Xspeed of the ball
     float ballAngleY = 0f; //Yspeed of the ball
     Rigidbody2D Rb; //calls rb for ball
@@ -54,7 +55,6 @@ public class BallController : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        print("Hit");
         if (collision.gameObject.tag == "Hitbox")
         {
             print("Hit");
@@ -70,6 +70,11 @@ public class BallController : MonoBehaviour
         ballAngleY = Mathf.Cos(angle * Mathf.Deg2Rad);
         print(ballAngleX);
         print(ballAngleY);
+    }
+
+    public float GetSpeed()
+    {
+        return ballSpeed;
     }
 
 }

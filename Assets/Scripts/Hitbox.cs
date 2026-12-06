@@ -20,6 +20,14 @@ public class Hitbox : MonoBehaviour
         Destroy(gameObject, hitboxStats.HitboxLifetime);
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Ball"))
+        {
+            Destroy(gameObject);
+        }
+    }
+
     IEnumerator lifeTime()
     {
         yield return hitboxStats.HitboxLifetime;

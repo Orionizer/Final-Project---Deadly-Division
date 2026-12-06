@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,10 +14,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float jumpSpeed = 5f;
     [SerializeField] int maxJumps = 2; //count for how many jumps one can do before needing to refresh
-    [SerializeField] Vector2 HitSpeed = new Vector2(10f, 20f);
     int jumps = 0;
 
-    bool isAlive = true;
+    public bool isStunned = false;
     void Start()
     {
         playerRigidbody = GetComponent<Rigidbody2D>();
@@ -28,18 +28,17 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        if (!isAlive)
+        if (isStunned)
         {
             return;
         }
         Run();
         //FlipSprite();
-        Death();
     }
 
     void OnMove(InputValue value)
     {
-        if (!isAlive)
+        if (isStunned)
         {
             return;
         }
@@ -76,14 +75,9 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Mathf.Abs(moveInput.x) > Mathf.Epsilon)
         {
-            if(playerAnimator.GetBool("isBounceJumping") == true)
-            {
-                transform.localScale = new Vector2(-(Mathf.Sign(playerRigidbody.linearVelocity.x)), 1f);
-            }
-            else
-            {
-                transform.localScale = new Vector2(Mathf.Sign(playerRigidbody.linearVelocity.x), 1f);
-            }
+            transform.localScale = new Vector2(Mathf.Sign(playerRigidbody.linearVelocity.x), 1f);
+            
+            
             playerAnimator.SetBool("isRunning", true);
         }
         else
@@ -91,12 +85,11 @@ public class PlayerMovement : MonoBehaviour
             playerAnimator.SetBool("isRunning", false);
         }
     }
-    void Death()
+    public IEnumerator Stun(float stunTime)
     {
-        if (playerCapsuleCollider.IsTouchingLayers(LayerMask.GetMask("")))
-        {
-            isAlive = false;
-            playerRigidbody.linearVelocity = HitSpeed;
-        }
+        isStunned = true;
+        yield return stunTime;
+        print("UnStunned");
+        isStunned = false;
     }
 }
