@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 8493295897138161688}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.30259, y: -4.76033, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -76,3 +76,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInput
   playerID: 0
+  playerPrefab: {fileID: 3889562988265869004, guid: 266a127c7ca32484e8d4a033512e2cf6, type: 3}

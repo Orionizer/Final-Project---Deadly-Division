@@ -10,7 +10,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] public int HitSpeed;
     [SerializeField] public float HitAngle;
     Vector2 moveInput;
-    TestCharacter character;
+    CharTest character;
 
     void start()
     {
