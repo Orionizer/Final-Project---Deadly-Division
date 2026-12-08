@@ -1,11 +1,3 @@
-A final project for CITA 212 for SUNY Morrisville. The game is currently still being built the current goal is to implement a lethal league like game with our own ideas and revisions to make something more distinct. 
-FIFXED--------
-Better ball calculations and or revision to be more simple calculation wise.(Done but should be expanded on)||
-Fix ball jittering (originally thought to be time delta it was instead the position based ball calculations which was replaced with angular and velocity entierly)||
-Make the player movement actually work (works in basic sense but needs to be expanded on and make it feel better)||
-IMPROVMENT NOTES---
-Add sprites or make character concepts for a final more presentable game.
-TO DO----
-Add a player hit system when hitting ball ie when the ball is hit by attack go opposite direction. (Will likely have to calculate what angle the ball should go when hit by it)
-Make a second player to actually compete against for the project.
-Add a health system when the player is it hit by the ball until death then respawn player (add stocks afterwards with a serializefield variable for testing then reset scene when stocks reach zero or add ui showcasing player 1 or 2 victory)
+Game Overview: The game is a simple fighting game in which 2 players fight with a ball as the ball is the only form of damage the last one with health wins.
+Unfinished Features: Multiple Charecters, Directional movesets, actual death system and or stock system and or a return to menu feature after the game match is done.
+Future Improvements: I plan on working on the project more during break I think what we have is a really cool idea and or foundation that I could see being great once we figure out and make the already current systems more advanced or fleshed out especially with the idea of being able to mod the game and add your own charecters, stages and more.
