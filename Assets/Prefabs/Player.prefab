@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
+  m_Sprite: {fileID: 5121797552565743263, guid: 5935d2290907a7c42bc790f7d907eddb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -133,8 +133,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
+  m_Offset: {x: 0, y: 0.66624117}
+  m_Size: {x: 1, y: 1.4900379}
   m_Direction: 0
 --- !u!50 &8448650301262874426
 Rigidbody2D:
@@ -222,9 +222,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   hitboxPrefab: {fileID: 4186393961759970006, guid: aed512465f970624f8cf61006297a01b, type: 3}
-  HitboxLifetime: 1
-  HitboxScale: {x: 1, y: 1}
-  HitboxOffset: {x: 0, y: 0}
+  HitboxLifetime: 0.1
+  HitboxScale: {x: 2, y: 2}
+  HitboxOffset: {x: 1, y: 0.5}
   HitSpeed: 1
   HitAngle: 0
 --- !u!114 &4005947338995781748
@@ -240,7 +240,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
   health: 100
-  HitSpeed: {x: 10, y: 20}
+  HitSpeed: {x: 10, y: 5}
 --- !u!95 &4895255769563710350
 Animator:
   serializedVersion: 7

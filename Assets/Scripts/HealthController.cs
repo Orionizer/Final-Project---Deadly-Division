@@ -4,7 +4,9 @@ public class HealthController : MonoBehaviour
 {
     BallController ballController;
     PlayerMovement playerMovement;
+    LevelManager levelManager;
     Rigidbody2D playerRigidbody;
+    Transform playerTransform;
     int playerID = 1;
     [SerializeField] float health = 100f;
     [SerializeField] Vector2 HitSpeed = new Vector2(10f, 20f);
@@ -14,6 +16,8 @@ public class HealthController : MonoBehaviour
     {
         ballController = FindAnyObjectByType<BallController>();
         playerRigidbody = GetComponent<Rigidbody2D>();
+        playerTransform = GetComponent<Transform>();
+        levelManager = FindAnyObjectByType<LevelManager>();
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -28,6 +32,10 @@ public class HealthController : MonoBehaviour
                 return;
             }
             print("Oww");
+            if (health <= 0)
+            {
+                playerTransform.position = new Vector3(1000, 0, 0);
+            }
             TakeDamage(ballController.GetSpeed());
         }
     }
@@ -38,5 +46,9 @@ public class HealthController : MonoBehaviour
         playerRigidbody.linearVelocity = HitSpeed;
         playerMovement.isStunned = true;
         //StartCoroutine(playerMovement.Stun(2));
+    }
+    public float GetHealth()
+    {
+        return health;
     }
 }

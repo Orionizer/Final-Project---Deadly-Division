@@ -10,11 +10,14 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] public int HitSpeed;
     [SerializeField] public float HitAngle;
     Vector2 moveInput;
-    CharTest character;
+    //CharTest character;
+    int HitboxDirection;
+    float HitDirection;
+    bool isFacingRight;
 
     void start()
     {
-        character = GetComponent<TestCharacter>();
+        //character = GetComponent<TestCharacter>();
     }
 
     void SetAttack(float Life, Vector2 Scale, Vector2 Offset, float Angle)
@@ -33,10 +36,37 @@ public class PlayerAttack : MonoBehaviour
     {
         if (value.isPressed == true)
         {
-            if(moveInput.x == 1)
+            if (moveInput.x > 0)
             {
-                //SetAttack(character.basicAttack[1]);
-                Instantiate(hitboxPrefab, transform);
+                HitboxOffset.x = 1;
+                if (moveInput.y > 0)
+                {
+                    HitAngle = 45;
+                }
+                else if (moveInput.y < 0)
+                {
+                    HitAngle = 135;
+                }
+                else
+                {
+                    HitAngle = 90;
+                }
+            }
+            if (moveInput.x < 0)
+            {
+                HitboxOffset.x = -1;
+                if (moveInput.y > 0)
+                {
+                    HitAngle = -45;
+                }
+                else if (moveInput.y < 0)
+                {
+                    HitAngle = -135;
+                }
+                else
+                {
+                    HitAngle = -90;
+                }
             }
             Instantiate(hitboxPrefab, transform);
         }

@@ -13,10 +13,14 @@ public class BallController : MonoBehaviour
     Rigidbody2D Rb; //calls rb for ball
     Vector2 moveVector; //calls to move vecotr
     Hitbox collisionStats;
+    GameManager gameManager;
+    AudioManager audioManager;
     void Start()
     {
         Rb = GetComponent<Rigidbody2D>(); //grabs rb
         ChangeAngle(angle);
+        //gameManager = FindFirstObjectByType<GameManager>();
+        //gameManager.spawnPlayers();
     }
 
     void Update()
@@ -57,9 +61,8 @@ public class BallController : MonoBehaviour
     {
         if (collision.gameObject.tag == "Hitbox")
         {
-            print("Hit");
             collisionStats = collision.GetComponent<Hitbox>();
-            ballSpeed = collisionStats.hitSpeed;
+            ballSpeed += 1;
             angle = collisionStats.hitAngle;
             ChangeAngle(angle);
         }

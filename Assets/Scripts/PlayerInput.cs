@@ -10,13 +10,6 @@ public class PlayerInput : MonoBehaviour
     {
         return input;
     }
-    private InputValue OnAttack(InputValue input)
-    {
-        if (charActive == false)
-        {
-            Instantiate(playerPrefab, transform);
-            charActive = true;
-        }
-        return input;
-    }
+    
+    
 }

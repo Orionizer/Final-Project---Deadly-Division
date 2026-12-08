@@ -7,7 +7,6 @@ public class PlayerMovement : MonoBehaviour
 {
     Vector2 moveInput;
     Rigidbody2D playerRigidbody;
-    Animator playerAnimator;
     float gravityScaleAtStart;
     CapsuleCollider2D playerCapsuleCollider;
 
@@ -33,7 +32,7 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
         Run();
-        //FlipSprite();
+        FlipSprite();
     }
 
     void OnMove(InputValue value)
@@ -76,13 +75,7 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(moveInput.x) > Mathf.Epsilon)
         {
             transform.localScale = new Vector2(Mathf.Sign(playerRigidbody.linearVelocity.x), 1f);
-            
-            
-            playerAnimator.SetBool("isRunning", true);
-        }
-        else
-        {
-            playerAnimator.SetBool("isRunning", false);
+
         }
     }
     public IEnumerator Stun(float stunTime)
